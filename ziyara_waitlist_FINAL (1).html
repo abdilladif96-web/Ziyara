@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziyara — Join the Waitlist</title>
+<meta name="description" content="Reviving the sunnah of visiting the sick. Ziyara connects Muslims with their community — one city at a time. Join the waitlist for your city.">
+<meta property="og:title" content="Ziyara — Reviving the Sunnah of Visiting the Sick">
+<meta property="og:description" content="An app connecting Muslims who are unwell with volunteers nearby. New city every week.">
+<meta property="og:image" content="https://i.imgur.com/placeholder.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --teal: #0a4a3a;
+    --teal-m: #1a7a5e;
+    --teal-s: #2aaa84;
+    --teal-l: #e8f7f2;
+    --gold: #c9913a;
+    --gold-d: #9a6820;
+    --gold-l: #f7e8cc;
+    --cream: #faf8f4;
+    --ink: #1a1a1a;
+    --muted: #6b7280;
+    --border: rgba(10,74,58,0.13);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--teal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px 80px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .geo-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .geo-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,145,58,0.15);
+  }
+
+  .geo-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,145,58,0.04) 59px, rgba(201,145,58,0.04) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,145,58,0.04) 59px, rgba(201,145,58,0.04) 60px);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+    width: 100%;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo-ar {
+    font-family: 'Amiri', serif;
+    font-size: clamp(56px, 12vw, 80px);
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .logo-en {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .hadith-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,145,58,0.25);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+
+  .hadith-ar {
+    font-family: 'Amiri', serif;
+    font-size: clamp(16px, 4vw, 20px);
+    color: var(--gold);
+    direction: rtl;
+    line-height: 2;
+    margin-bottom: 10px;
+  }
+
+  .hadith-en {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  .hadith-src {
+    font-size: 11px;
+    color: rgba(201,145,58,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 8px;
+  }
+
+  .hero-tagline {
+    font-size: clamp(22px, 5vw, 30px);
+    color: #fff;
+    font-family: 'Amiri', serif;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── WAITLIST FORM ── */
+  .form-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .form-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .city-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .city-pill {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .city-pill.active, .city-pill:hover {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .form-input:focus { border-color: var(--teal-s); }
+
+  .who-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .who-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    background: var(--cream);
+    color: var(--muted);
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .who-btn.active, .who-btn:hover {
+    background: var(--teal-l);
+    color: var(--teal);
+    border-color: var(--teal-s);
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.3px;
+  }
+
+  .submit-btn:hover { background: var(--teal-m); }
+  .submit-btn:active { transform: scale(0.98); }
+
+  .form-note {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* success state */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .success-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--teal-l);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+  }
+
+  .success-title {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .success-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── TEETH DIVIDER ── */
+  .teeth {
+    width: 100%;
+    height: 32px;
+    background: var(--cream);
+    clip-path: polygon(0% 100%,2.5% 0%,5% 100%,7.5% 0%,10% 100%,12.5% 0%,15% 100%,17.5% 0%,20% 100%,22.5% 0%,25% 100%,27.5% 0%,30% 100%,32.5% 0%,35% 100%,37.5% 0%,40% 100%,42.5% 0%,45% 100%,47.5% 0%,50% 100%,52.5% 0%,55% 100%,57.5% 0%,60% 100%,62.5% 0%,65% 100%,67.5% 0%,70% 100%,72.5% 0%,75% 100%,77.5% 0%,80% 100%,82.5% 0%,85% 100%,87.5% 0%,90% 100%,92.5% 0%,95% 100%,97.5% 0%,100% 100%);
+    position: absolute;
+    bottom: 0; left: 0;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .section {
+    padding: 72px 24px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--teal-s);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(28px, 6vw, 40px);
+    color: var(--teal);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 32px;
+    position: relative;
+  }
+
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-body { padding-top: 8px; }
+  .step-title { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .step-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ── HOW IT WORKS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 0;
+  }
+
+  .feature-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .feat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .feat-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .feat-desc  { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* ── CITIES ── */
+  .cities-section {
+    background: var(--teal);
+    padding: 72px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cities-section .section-label { color: rgba(201,145,58,0.7); }
+  .cities-section .section-title { color: #fff; }
+  .cities-section .section-sub   { color: rgba(255,255,255,0.6); }
+
+  .city-timeline {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .city-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  }
+
+  .city-week { font-size: 11px; color: rgba(255,255,255,0.4); width: 52px; flex-shrink: 0; }
+
+  .city-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-live { background: var(--teal-s); }
+  .dot-next { background: var(--gold); }
+  .dot-soon { background: rgba(255,255,255,0.2); }
+
+  .city-name { font-size: 15px; color: #fff; font-weight: 500; flex: 1; }
+
+  .city-badge {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .badge-live { background: rgba(42,170,132,0.2); color: var(--teal-s); }
+  .badge-next { background: rgba(201,145,58,0.2); color: var(--gold); }
+  .badge-soon { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.4); }
+
+  /* ── MASJID ── */
+  .masjid-section {
+    background: var(--gold-l);
+    border-top: 0.5px solid rgba(201,145,58,0.2);
+    border-bottom: 0.5px solid rgba(201,145,58,0.2);
+    padding: 72px 24px;
+  }
+
+  .masjid-inner {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .masjid-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0 28px;
+  }
+
+  .mf-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .mf-check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--teal-l);
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .masjid-btn {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .masjid-btn:hover { background: var(--teal-m); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--teal);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .footer-logo-ar {
+    font-family: 'Amiri', serif;
+    font-size: 36px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .footer-logo-en {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .footer-links a:hover { color: rgba(255,255,255,0.85); }
+
+  .footer-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.7;
+  }
+
+  /* ── SOCIAL BAR ── */
+  .social-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .social-link {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+
+  .social-link:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+  }
+
+  /* ── STICKY CTA ── */
+  .sticky-cta {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--teal);
+    border: none;
+    border-radius: 30px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(10,74,58,0.25);
+    transition: all 0.2s;
+    white-space: nowrap;
+    z-index: 100;
+    text-decoration: none;
+    display: none;
+  }
+
+  .sticky-cta:hover { background: var(--gold-d); color: #fff; }
+
+  @media (max-width: 480px) {
+    .who-row { flex-direction: column; }
+    .who-btn { padding: 12px; }
+    .sticky-cta { bottom: 16px; padding: 13px 24px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="geo-bg">
+    <div class="geo-pattern"></div>
+    <div class="geo-ring" style="width:500px;height:500px;top:-150px;right:-150px"></div>
+    <div class="geo-ring" style="width:320px;height:320px;top:-80px;right:-80px;border-color:rgba(201,145,58,0.1)"></div>
+    <div class="geo-ring" style="width:240px;height:240px;bottom:-80px;left:-80px;border-color:rgba(255,255,255,0.04)"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="logo-ar">زيارة</div>
+    <div class="logo-en">Ziyara</div>
+
+    <div class="hadith-box">
+      <div class="hadith-ar">مَنْ عَادَ مَرِيضًا لَمْ يَزَلْ فِي خُرْفَةِ الْجَنَّةِ حَتَّى يَرْجِعَ</div>
+      <div class="hadith-en">"Whoever visits a sick person remains in the harvest of paradise until he returns home."</div>
+      <div class="hadith-src">Sahih Muslim · 2568</div>
+    </div>
+
+    <div class="hero-tagline">Reviving the sunnah of visiting the sick.</div>
+    <div class="hero-sub">Ziyara connects Muslims who are unwell with volunteers in their community — through masajid and as individuals. One city at a time.</div>
+
+    <!-- WAITLIST FORM -->
+    <div class="form-card" id="formCard">
+      <div id="formContent">
+        <div class="form-title">Join your city's waitlist</div>
+
+        <div class="city-pills" id="cityPills">
+          <div class="city-pill active" onclick="selectCity(this)">London</div>
+          <div class="city-pill" onclick="selectCity(this)">Birmingham</div>
+          <div class="city-pill" onclick="selectCity(this)">Manchester</div>
+          <div class="city-pill" onclick="selectCity(this)">Toronto</div>
+          <div class="city-pill" onclick="selectCity(this)">New York</div>
+          <div class="city-pill" onclick="selectCity(this)">Other</div>
+        </div>
+
+        <div class="form-row">
+          <input class="form-input" type="text" id="nameInput" placeholder="Your name" />
+          <input class="form-input" type="email" id="emailInput" placeholder="Your email address" />
+        </div>
+
+        <div class="who-row" id="whoRow">
+          <div class="who-btn active" onclick="selectWho(this)">Individual</div>
+          <div class="who-btn" onclick="selectWho(this)">Volunteer</div>
+          <div class="who-btn" onclick="selectWho(this)">Masjid / Org</div>
+        </div>
+
+        <button class="submit-btn" onclick="handleSubmit()">Join the waitlist 🤲</button>
+        <div class="form-note">No spam. We only email when your city is live. JazakAllahu khairan.</div>
+      </div>
+
+      <div class="success-state" id="successState">
+        <div class="success-icon">🤲</div>
+        <div class="success-title">JazakAllahu khairan</div>
+        <div class="success-sub">You're on the waitlist. We'll email you the moment Ziyara launches in your city.<br><br>In the meantime, share this page with your community.</div>
+        <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button onclick="shareWhatsApp()" style="background:var(--teal);color:white;border:none;border-radius:10px;padding:10px 20px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer">Share on WhatsApp</button>
+          <button onclick="copyLink()" style="background:var(--cream);color:var(--teal);border:1px solid var(--border);border-radius:10px;padding:10px 20px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer" id="copyLinkBtn">Copy link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="teeth"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-label">How it works</div>
+  <div class="section-title">Simple. Private. Sunnah.</div>
+  <div class="section-sub">Whether you need a visit or want to give one — Ziyara makes it easy, safe, and rooted in Islamic etiquette.</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Request or volunteer</div>
+        <div class="step-desc">Any Muslim can request a visit privately — no masjid required. Volunteers sign up to be available in their area. Masajid can also join and coordinate through their own dashboard.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Matched nearby</div>
+        <div class="step-desc">Volunteers within walking distance are notified. Gender-matched by default — sisters visit sisters, brothers visit brothers. Exact address only shared once confirmed.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Visit with guidance</div>
+        <div class="step-desc">Authentic duas, sunnah etiquettes, and how-to guides are built in. You show up prepared, make dua, and leave them better than you found them.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Earn the reward</div>
+        <div class="step-desc">The Prophet ﷺ said: "Whoever visits a sick person remains in the harvest of Jannah." Every visit is an act of worship.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div style="background:#fff;padding:0 24px 72px">
+  <div style="max-width:640px;margin:0 auto">
+    <div class="cards-grid">
+      <div class="feature-card">
+        <div class="feat-icon" style="background:var(--teal-l)">🕌</div>
+        <div class="feat-title">Masjid integration</div>
+        <div class="feat-desc">Masajid get a free dashboard to broadcast needs to their congregation and coordinate visits. Always free.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon" style="background:var(--teal-l)">🔒</div>
+        <div class="feat-title">Privacy first</div>
+        <div class="feat-desc">Addresses are never shared publicly. Location only revealed to confirmed volunteers after both parties agree.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon" style="background:var(--gold-l)">🤲</div>
+        <div class="feat-title">Duas library</div>
+        <div class="feat-desc">Authentic duas for visiting the sick in Arabic, transliteration, and English — ready to recite on arrival.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon" style="background:var(--gold-l)">👥</div>
+        <div class="feat-title">Gender matching</div>
+        <div class="feat-desc">Sisters are matched with sisters by default. Full control over your preferences at all times.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CITIES -->
+<section class="cities-section">
+  <div class="geo-ring" style="width:400px;height:400px;top:-100px;left:50%;transform:translateX(-50%);border-color:rgba(201,145,58,0.08)"></div>
+  <div style="position:relative;z-index:1">
+    <div class="section-label">City rollout</div>
+    <div class="section-title" style="color:#fff;margin-bottom:8px">One city a week.</div>
+    <div class="section-sub" style="max-width:400px;margin:0 auto 36px">We grow carefully so every community feels the care it deserves.</div>
+
+    <div class="city-timeline">
+      <div class="city-item">
+        <div class="city-week">Week 1</div>
+        <div class="city-dot dot-live"></div>
+        <div class="city-name">London</div>
+        <div class="city-badge badge-live">Live now</div>
+      </div>
+      <div class="city-item">
+        <div class="city-week">Week 2</div>
+        <div class="city-dot dot-next"></div>
+        <div class="city-name">Birmingham</div>
+        <div class="city-badge badge-next">Next drop</div>
+      </div>
+      <div class="city-item">
+        <div class="city-week">Week 3</div>
+        <div class="city-dot dot-soon"></div>
+        <div class="city-name">Manchester</div>
+        <div class="city-badge badge-soon">Waitlist open</div>
+      </div>
+      <div class="city-item">
+        <div class="city-week">Week 4</div>
+        <div class="city-dot dot-soon"></div>
+        <div class="city-name">Toronto</div>
+        <div class="city-badge badge-soon">Waitlist open</div>
+      </div>
+      <div class="city-item" style="border-bottom:none">
+        <div class="city-week">Week 5</div>
+        <div class="city-dot dot-soon"></div>
+        <div class="city-name">New York</div>
+        <div class="city-badge badge-soon">Waitlist open</div>
+      </div>
+    </div>
+
+    <div style="margin-top:36px">
+      <a href="#top" onclick="scrollToForm()" style="display:inline-block;background:var(--gold);color:var(--teal);border-radius:30px;padding:14px 32px;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;transition:all 0.2s">Join your city →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MASJID -->
+<section class="masjid-section">
+  <div class="masjid-inner">
+    <div class="section-label" style="color:var(--gold-d)">For masajid & Islamic organisations</div>
+    <div class="section-title">Your community. Your platform.</div>
+    <div class="section-sub">Ziyara gives masajid a simple, free dashboard to manage their community's welfare — no technical knowledge needed.</div>
+
+    <div class="masjid-features">
+      <div class="mf-row"><div class="mf-check">✓</div>Broadcast sick visits to your congregation instantly</div>
+      <div class="mf-row"><div class="mf-check">✓</div>Coordinate volunteers with a simple rota — no spreadsheets</div>
+      <div class="mf-row"><div class="mf-check">✓</div>Privacy-first — addresses only shared on confirmation</div>
+      <div class="mf-row"><div class="mf-check">✓</div>Separate brothers and sisters flows built in</div>
+      <div class="mf-row"><div class="mf-check">✓</div>Free for masajid. Always. No exceptions.</div>
+    </div>
+
+    <a href="/cdn-cgi/l/email-protection#553834263f3c31153230212f3c2c3427347b363a38" class="masjid-btn">Register your masjid →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-ar">زيارة</div>
+  <div class="footer-logo-en">Ziyara</div>
+
+  <div class="social-bar">
+    <a href="https://instagram.com/ziyara.app" class="social-link" target="_blank">IG</a>
+    <a href="https://tiktok.com/@ziyara.app" class="social-link" target="_blank">TT</a>
+  </div>
+
+  <div class="footer-links">
+    <a href="#form" onclick="scrollToForm()">Join waitlist</a>
+    <a href="/cdn-cgi/l/email-protection#264e434a4a49664143525c4f5f4754470845494b">Contact</a>
+    <a href="/cdn-cgi/l/email-protection#6f020e1c05060b2f080a1b1506160e1d0e410c0002">For masajid</a>
+  </div>
+
+  <div class="footer-note">
+    Built with love for the ummah.<br>
+    © 2025 Ziyara. All rights reserved.
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<a href="#" class="sticky-cta" id="stickyCta" onclick="scrollToForm(); return false;">Join the waitlist 🤲</a>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  var selectedCity = 'London';
+  var selectedWho  = 'Individual';
+
+  function selectCity(el) {
+    document.querySelectorAll('.city-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    selectedCity = el.textContent.trim();
+  }
+
+  function selectWho(el) {
+    document.querySelectorAll('.who-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedWho = el.textContent.trim();
+  }
+
+  function handleSubmit() {
+    var name  = document.getElementById('nameInput').value.trim();
+    var email = document.getElementById('emailInput').value.trim();
+
+    if (!name) {
+      document.getElementById('nameInput').style.borderColor = '#e03';
+      document.getElementById('nameInput').focus();
+      setTimeout(() => document.getElementById('nameInput').style.borderColor = '', 1500);
+      return;
+    }
+    if (!email || !email.includes('@')) {
+      document.getElementById('emailInput').style.borderColor = '#e03';
+      document.getElementById('emailInput').focus();
+      setTimeout(() => document.getElementById('emailInput').style.borderColor = '', 1500);
+      return;
+    }
+
+    // Send to Formspree — replace YOUR_FORM_ID below after signing up at formspree.io
+    fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, city: selectedCity, who: selectedWho })
+    }).catch(function() {}); // silently continue even if network fails
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successState').style.display = 'block';
+    document.getElementById('stickyCta').style.display = 'none';
+  }
+
+  function scrollToForm() {
+    document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function shareWhatsApp() {
+    var url = encodeURIComponent(window.location.href);
+    var msg = encodeURIComponent('Join the waitlist for Ziyara — an app reviving the sunnah of visiting the sick. New city every week: ');
+    window.open('https://wa.me/?text=' + msg + url, '_blank');
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).catch(() => {});
+    var btn = document.getElementById('copyLinkBtn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy link', 2000);
+  }
+
+  // Show sticky CTA after scrolling past hero
+  window.addEventListener('scroll', function() {
+    var cta = document.getElementById('stickyCta');
+   
